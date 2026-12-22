@@ -2336,6 +2336,74 @@ html.motion-ready #chart6_value_matrix_v2.el-in .c6-leg-line {
   opacity: 1;
   transform: scaleX(1);
 }
+
+/* ── Chapter 4 (G 04) & Chapter 8 (G 07): Legend <-> Scatter Interactive Spotlight ── */
+#chart2_mckinsey_matrix_v2 .c2-leg-row,
+#chart6_value_matrix_v2 .c6-leg-row {
+  cursor: pointer;
+}
+#chart2_mckinsey_matrix_v2 .c2-pt,
+#chart2_mckinsey_matrix_v2 .c2-pt-lbl,
+#chart6_value_matrix_v2 .c6-pt,
+#chart6_value_matrix_v2 .c6-pt-lbl {
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+#chart2_mckinsey_matrix_v2 .c2-pt .sv-dot,
+#chart6_value_matrix_v2 .c6-pt .sv-dot {
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Active hover state: show ONLY matching dot/square + number, smoothly hide all others */
+#chart2_mckinsey_matrix_v2.has-pt-focus .c2-pt:not(.is-pt-match),
+#chart2_mckinsey_matrix_v2.has-pt-focus .c2-pt-lbl:not(.is-pt-match),
+#chart6_value_matrix_v2.has-pt-focus .c6-pt:not(.is-pt-match),
+#chart6_value_matrix_v2.has-pt-focus .c6-pt-lbl:not(.is-pt-match) {
+  opacity: 0 !important;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: 0ms !important;
+}
+#chart2_mckinsey_matrix_v2.has-pt-focus .c2-pt.is-pt-match,
+#chart2_mckinsey_matrix_v2.has-pt-focus .c2-pt-lbl.is-pt-match,
+#chart6_value_matrix_v2.has-pt-focus .c6-pt.is-pt-match,
+#chart6_value_matrix_v2.has-pt-focus .c6-pt-lbl.is-pt-match {
+  opacity: 1 !important;
+  transition: opacity 220ms ease !important;
+  transition-delay: 0ms !important;
+}
+#chart2_mckinsey_matrix_v2.has-pt-focus .c2-pt.is-pt-match .sv-dot,
+#chart6_value_matrix_v2.has-pt-focus .c6-pt.is-pt-match .sv-dot {
+  opacity: 1 !important;
+  transform: scale(1.28) !important;
+  transition-delay: 0ms !important;
+}
+/* Dim non-hovered legend rows gently while keeping hovered row crisp */
+#chart2_mckinsey_matrix_v2.has-pt-focus .c2-leg-row:not(.is-pt-match),
+#chart6_value_matrix_v2.has-pt-focus .c6-leg-row:not(.is-pt-match) {
+  opacity: 0.34 !important;
+  transition: opacity 180ms ease !important;
+  transition-delay: 0ms !important;
+}
+#chart2_mckinsey_matrix_v2.has-pt-focus .c2-leg-row.is-pt-match,
+#chart6_value_matrix_v2.has-pt-focus .c6-leg-row.is-pt-match {
+  opacity: 1 !important;
+  transition: opacity 160ms ease !important;
+  transition-delay: 0ms !important;
+}
+/* Dynamic staggered pop-back ripple when mouse leaves the legend */
+#chart2_mckinsey_matrix_v2.is-pt-restoring .c2-pt,
+#chart2_mckinsey_matrix_v2.is-pt-restoring .c2-pt-lbl,
+#chart6_value_matrix_v2.is-pt-restoring .c6-pt,
+#chart6_value_matrix_v2.is-pt-restoring .c6-pt-lbl {
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--pop-d, 0ms) !important;
+}
+#chart2_mckinsey_matrix_v2.is-pt-restoring .c2-pt .sv-dot,
+#chart6_value_matrix_v2.is-pt-restoring .c6-pt .sv-dot {
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1) var(--pop-d, 0ms),
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--pop-d, 0ms) !important;
+}
+
 /* ── Deliberate Accumulation Growth for Page 2 (#s1) HTML Bars (.bar-grow-x) ── */
 html.motion-ready .bar-grow-x.bar-watch:not(.bar-in) {
   opacity: 0 !important;
@@ -3182,9 +3250,12 @@ body.has-sticky .to-top { opacity: 1; visibility: visible; transform: translate3
 .mg-btn { appearance: none; border: none; background: transparent; color: rgba(255,255,255,0.62); text-align: left; font-family: inherit; font-size: 17px; font-weight: 700; padding: 10px 12px; border-radius: 4px; cursor: pointer; transition: color 180ms ease, background-color 180ms ease, transform 200ms var(--ease-nyu); }
 .mg-btn:hover, .mg-btn.is-active { color: #FFF; background-color: rgba(255, 255, 255, 0.14); background-color: color-mix(in srgb, var(--gc) 28%, transparent); transform: translate3d(5px, 0, 0); }
 .menu-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 14px; align-content: start; }
-.mp-link { text-decoration: none; color: rgba(255,255,255,0.82); font-size: 13px; padding: 9px 10px; border-radius: 3px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: baseline; gap: 8px; transition: color 180ms ease, background-color 180ms ease, opacity 180ms ease, padding-left 200ms var(--ease-nyu); }
-.mp-link:hover { color: #FFF; background-color: rgba(255, 255, 255, 0.14); background-color: color-mix(in srgb, var(--lc) 28%, transparent); padding-left: 15px; }
-.mp-no { font-size: 10.5px; font-variant-numeric: tabular-nums lining-nums; color: rgba(255,255,255,0.66); font-weight: 700; }
+.mp-link { text-decoration: none; color: rgba(255,255,255,0.82); font-size: 13px; padding: 9px 10px; border-radius: 3px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: baseline; gap: 8px; transition: color 200ms ease, background-color 200ms ease, opacity 220ms ease, box-shadow 200ms ease, border-color 200ms ease, padding-left 220ms var(--ease-nyu); }
+.menu-pages.has-focus .mp-link:not(.is-match) { opacity: 0.22; color: rgba(255,255,255,0.52); }
+.menu-pages.has-focus .mp-link.is-match { opacity: 1; color: #FFFFFF; background-color: rgba(255, 255, 255, 0.09); background-color: color-mix(in srgb, var(--lc) 22%, transparent); box-shadow: inset 2.5px 0 0 var(--lc); border-bottom-color: rgba(255,255,255,0.18); padding-left: 14px; }
+.menu-pages.has-focus .mp-link.is-match .mp-no { color: var(--lc); }
+.mp-link:hover { opacity: 1 !important; color: #FFF; background-color: rgba(255, 255, 255, 0.14); background-color: color-mix(in srgb, var(--lc) 28%, transparent); padding-left: 15px; }
+.mp-no { font-size: 10.5px; font-variant-numeric: tabular-nums lining-nums; color: rgba(255,255,255,0.66); font-weight: 700; transition: color 200ms ease; }
 
 @media (max-width: 820px) {
   .menu-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -6135,7 +6206,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use transform="translate(965.499847 0)" xlink:href="#c2_NotoSansCJKsc-Bold-533a"></use>
 </g>
 </g>
-<g id="c2_PathCollection_1">
+<g class="c2-pt" data-pt-idx="0" id="c2_PathCollection_1">
 <defs>
 <path d="M -6.422616 6.422616  L 6.422616 6.422616  L 6.422616 -6.422616  L -6.422616 -6.422616  z " id="c2_m09d090b02c" style="stroke: #ffffff; stroke-width: 1.2"></path>
 </defs>
@@ -6143,27 +6214,27 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <g transform="translate(371.982229,74.108925)"><g class="sv-dot" style="--cd:1438ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_2">
+<g class="c2-pt" data-pt-idx="1" id="c2_PathCollection_2">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(360.442756,91.5948)"><g class="sv-dot" style="--cd:1376ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_3">
+<g class="c2-pt" data-pt-idx="2" id="c2_PathCollection_3">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(341.210301,77.6061)"><g class="sv-dot" style="--cd:1314ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_4">
+<g class="c2-pt" data-pt-idx="3" id="c2_PathCollection_4">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(318.131355,105.5835)"><g class="sv-dot" style="--cd:1066ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_5">
+<g class="c2-pt" data-pt-idx="4" id="c2_PathCollection_5">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(302.745391,133.5609)"><g class="sv-dot" style="--cd:694ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_6">
+<g class="c2-pt" data-pt-idx="5" id="c2_PathCollection_6">
 <defs>
 <path d="M 0 6.422616  C 1.703298 6.422616 3.337062 5.745889 4.541476 4.541476  C 5.745889 3.337062 6.422616 1.703298 6.422616 0  C 6.422616 -1.703298 5.745889 -3.337062 4.541476 -4.541476  C 3.337062 -5.745889 1.703298 -6.422616 0 -6.422616  C -1.703298 -6.422616 -3.337062 -5.745889 -4.541476 -4.541476  C -5.745889 -3.337062 -6.422616 -1.703298 -6.422616 0  C -6.422616 1.703298 -5.745889 3.337062 -4.541476 4.541476  C -3.337062 5.745889 -1.703298 6.422616 0 6.422616  z " id="c2_m8f2826a668" style="stroke: #ffffff; stroke-width: 1.2"></path>
 </defs>
@@ -6171,77 +6242,77 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <g transform="translate(279.666445,95.091975)"><g class="sv-dot" style="--cd:818ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_7">
+<g class="c2-pt" data-pt-idx="6" id="c2_PathCollection_7">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(268.126971,151.046775)"><g class="sv-dot" style="--cd:322ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_8">
+<g class="c2-pt" data-pt-idx="7" id="c2_PathCollection_8">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(348.903283,210.49875)"><g class="sv-dot" style="--cd:1190ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_9">
+<g class="c2-pt" data-pt-idx="8" id="c2_PathCollection_9">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(325.824337,241.973325)"><g class="sv-dot" style="--cd:1128ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_10">
+<g class="c2-pt" data-pt-idx="9" id="c2_PathCollection_10">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(271.973462,224.48745)"><g class="sv-dot" style="--cd:508ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_11">
+<g class="c2-pt" data-pt-idx="10" id="c2_PathCollection_11">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(248.894516,259.4592)"><g class="sv-dot" style="--cd:756ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_12">
+<g class="c2-pt" data-pt-idx="11" id="c2_PathCollection_12">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(202.736624,119.5722)"><g class="sv-dot" style="--cd:570ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_13">
+<g class="c2-pt" data-pt-idx="12" id="c2_PathCollection_13">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(187.35066,147.5496)"><g class="sv-dot" style="--cd:446ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m09d090b02c" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_14">
+<g class="c2-pt" data-pt-idx="13" id="c2_PathCollection_14">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(164.271713,168.53265)"><g class="sv-dot" style="--cd:632ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_15">
+<g class="c2-pt" data-pt-idx="14" id="c2_PathCollection_15">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(202.736624,175.527)"><g class="sv-dot" style="--cd:260ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_16">
+<g class="c2-pt" data-pt-idx="15" id="c2_PathCollection_16">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(152.73224,126.56655)"><g class="sv-dot" style="--cd:880ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_17">
+<g class="c2-pt" data-pt-idx="16" id="c2_PathCollection_17">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(133.499785,158.041125)"><g class="sv-dot" style="--cd:942ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_18">
+<g class="c2-pt" data-pt-idx="17" id="c2_PathCollection_18">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(98.881366,172.029825)"><g class="sv-dot" style="--cd:1252ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_19">
+<g class="c2-pt" data-pt-idx="18" id="c2_PathCollection_19">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(191.197151,203.5044)"><g class="sv-dot" style="--cd:384ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_20">
+<g class="c2-pt" data-pt-idx="19" id="c2_PathCollection_20">
 <g clip-path="url(#c2_pedff32674f)">
 <g transform="translate(141.192767,224.48745)"><g class="sv-dot" style="--cd:1004ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.2" x="0" xlink:href="#c2_m8f2826a668" y="0"></use></g></g>
 </g>
 </g>
-<g id="c2_PathCollection_21">
+<g class="c2-pt" data-pt-idx="20" id="c2_PathCollection_21">
 <defs>
 <path d="M 0 6.422616  C 1.703298 6.422616 3.337062 5.745889 4.541476 4.541476  C 5.745889 3.337062 6.422616 1.703298 6.422616 0  C 6.422616 -1.703298 5.745889 -3.337062 4.541476 -4.541476  C 3.337062 -5.745889 1.703298 -6.422616 0 -6.422616  C -1.703298 -6.422616 -3.337062 -5.745889 -4.541476 -4.541476  C -5.745889 -3.337062 -6.422616 -1.703298 -6.422616 0  C -6.422616 1.703298 -5.745889 3.337062 -4.541476 4.541476  C -3.337062 5.745889 -1.703298 6.422616 0 6.422616  z " id="c2_m00a58489e1" style="stroke: #e20015; stroke-width: 1.2"></path>
 </defs>
@@ -6334,27 +6405,27 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 </g>
 </g>
 </g>
-<g id="c2_text_20">
+<g class="c2-pt-lbl" data-pt-idx="0" id="c2_text_20">
 <g style="fill: #ffffff" transform="translate(370.035229 77.081874) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 </g>
 </g>
-<g id="c2_text_21">
+<g class="c2-pt-lbl" data-pt-idx="1" id="c2_text_21">
 <g style="fill: #ffffff" transform="translate(358.495756 94.567749) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-32"></use>
 </g>
 </g>
-<g id="c2_text_22">
+<g class="c2-pt-lbl" data-pt-idx="2" id="c2_text_22">
 <g style="fill: #ffffff" transform="translate(339.263301 80.579049) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-33"></use>
 </g>
 </g>
-<g id="c2_text_23">
+<g class="c2-pt-lbl" data-pt-idx="3" id="c2_text_23">
 <g style="fill: #ffffff" transform="translate(316.184355 108.556449) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-34"></use>
 </g>
 </g>
-<g id="c2_text_24">
+<g class="c2-pt-lbl" data-pt-idx="4" id="c2_text_24">
 <g style="fill: #ffffff" transform="translate(300.798391 136.533849) scale(0.066 -0.066)">
 <defs>
 <path d="M 1773 -90  C 2637 -90 3424 518 3424 1574  C 3424 2605 2765 3072 1965 3072  C 1747 3072 1581 3034 1395 2944  L 1485 3949  L 3206 3949  L 3206 4742  L 672 4742  L 544 2438  L 973 2163  C 1254 2342 1408 2406 1683 2406  C 2157 2406 2483 2099 2483 1549  C 2483 992 2138 678 1645 678  C 1210 678 870 896 602 1158  L 166 557  C 525 205 1018 -90 1773 -90  z " id="c2_NotoSansCJKsc-Bold-35" transform="scale(0.015625)"></path>
@@ -6362,7 +6433,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c2_NotoSansCJKsc-Bold-35"></use>
 </g>
 </g>
-<g id="c2_text_25">
+<g class="c2-pt-lbl" data-pt-idx="5" id="c2_text_25">
 <g style="fill: #ffffff" transform="translate(277.719445 98.064924) scale(0.066 -0.066)">
 <defs>
 <path d="M 2022 -90  C 2829 -90 3507 525 3507 1498  C 3507 2509 2938 2982 2144 2982  C 1843 2982 1440 2803 1178 2483  C 1222 3661 1664 4070 2214 4070  C 2483 4070 2771 3910 2938 3725  L 3437 4288  C 3155 4582 2733 4826 2150 4826  C 1197 4826 320 4070 320 2304  C 320 640 1126 -90 2022 -90  z M 1197 1818  C 1434 2176 1722 2317 1971 2317  C 2381 2317 2650 2061 2650 1498  C 2650 922 2362 621 2003 621  C 1606 621 1286 954 1197 1818  z " id="c2_NotoSansCJKsc-Bold-36" transform="scale(0.015625)"></path>
@@ -6370,7 +6441,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c2_NotoSansCJKsc-Bold-36"></use>
 </g>
 </g>
-<g id="c2_text_26">
+<g class="c2-pt-lbl" data-pt-idx="6" id="c2_text_26">
 <g style="fill: #ffffff" transform="translate(266.179971 154.019724) scale(0.066 -0.066)">
 <defs>
 <path d="M 1190 0  L 2138 0  C 2221 1850 2368 2822 3469 4166  L 3469 4742  L 320 4742  L 320 3949  L 2451 3949  C 1549 2694 1274 1645 1190 0  z " id="c2_NotoSansCJKsc-Bold-37" transform="scale(0.015625)"></path>
@@ -6378,7 +6449,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c2_NotoSansCJKsc-Bold-37"></use>
 </g>
 </g>
-<g id="c2_text_27">
+<g class="c2-pt-lbl" data-pt-idx="7" id="c2_text_27">
 <g style="fill: #ffffff" transform="translate(346.956283 213.471699) scale(0.066 -0.066)">
 <defs>
 <path d="M 1888 -90  C 2842 -90 3482 461 3482 1178  C 3482 1824 3123 2208 2682 2445  L 2682 2477  C 2989 2701 3290 3091 3290 3558  C 3290 4314 2752 4819 1914 4819  C 1088 4819 486 4333 486 3565  C 486 3066 749 2707 1114 2445  L 1114 2413  C 672 2182 301 1786 301 1178  C 301 435 973 -90 1888 -90  z M 2182 2707  C 1690 2906 1318 3123 1318 3565  C 1318 3949 1574 4160 1894 4160  C 2291 4160 2522 3885 2522 3501  C 2522 3219 2413 2944 2182 2707  z M 1907 576  C 1466 576 1114 851 1114 1280  C 1114 1638 1293 1952 1549 2163  C 2163 1901 2605 1702 2605 1210  C 2605 800 2310 576 1907 576  z " id="c2_NotoSansCJKsc-Bold-38" transform="scale(0.015625)"></path>
@@ -6386,7 +6457,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c2_NotoSansCJKsc-Bold-38"></use>
 </g>
 </g>
-<g id="c2_text_28">
+<g class="c2-pt-lbl" data-pt-idx="8" id="c2_text_28">
 <g style="fill: #ffffff" transform="translate(323.877337 244.946274) scale(0.066 -0.066)">
 <defs>
 <path d="M 1632 -90  C 2573 -90 3450 685 3450 2477  C 3450 4122 2650 4826 1747 4826  C 934 4826 256 4218 256 3245  C 256 2240 819 1754 1613 1754  C 1933 1754 2336 1946 2586 2266  C 2541 1082 2106 678 1581 678  C 1299 678 1005 826 832 1018  L 333 448  C 614 160 1043 -90 1632 -90  z M 2573 2938  C 2342 2566 2048 2426 1792 2426  C 1382 2426 1120 2688 1120 3245  C 1120 3827 1408 4115 1760 4115  C 2163 4115 2490 3795 2573 2938  z " id="c2_NotoSansCJKsc-Bold-39" transform="scale(0.015625)"></path>
@@ -6394,7 +6465,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c2_NotoSansCJKsc-Bold-39"></use>
 </g>
 </g>
-<g id="c2_text_29">
+<g class="c2-pt-lbl" data-pt-idx="9" id="c2_text_29">
 <g style="fill: #ffffff" transform="translate(268.079462 227.460399) scale(0.066 -0.066)">
 <defs>
 <path d="M 1888 -90  C 2854 -90 3494 755 3494 2394  C 3494 4019 2854 4826 1888 4826  C 922 4826 282 4026 282 2394  C 282 755 922 -90 1888 -90  z M 1888 646  C 1478 646 1171 1056 1171 2394  C 1171 3712 1478 4102 1888 4102  C 2298 4102 2598 3712 2598 2394  C 2598 1056 2298 646 1888 646  z " id="c2_NotoSansCJKsc-Bold-30" transform="scale(0.015625)"></path>
@@ -6403,67 +6474,67 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-30"></use>
 </g>
 </g>
-<g id="c2_text_30">
+<g class="c2-pt-lbl" data-pt-idx="10" id="c2_text_30">
 <g style="fill: #ffffff" transform="translate(245.000516 262.432149) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 </g>
 </g>
-<g id="c2_text_31">
+<g class="c2-pt-lbl" data-pt-idx="11" id="c2_text_31">
 <g style="fill: #ffffff" transform="translate(198.842624 122.545149) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-32"></use>
 </g>
 </g>
-<g id="c2_text_32">
+<g class="c2-pt-lbl" data-pt-idx="12" id="c2_text_32">
 <g style="fill: #ffffff" transform="translate(183.45666 150.522549) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-33"></use>
 </g>
 </g>
-<g id="c2_text_33">
+<g class="c2-pt-lbl" data-pt-idx="13" id="c2_text_33">
 <g style="fill: #ffffff" transform="translate(160.377713 171.505599) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-34"></use>
 </g>
 </g>
-<g id="c2_text_34">
+<g class="c2-pt-lbl" data-pt-idx="14" id="c2_text_34">
 <g style="fill: #ffffff" transform="translate(198.842624 178.499949) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-35"></use>
 </g>
 </g>
-<g id="c2_text_35">
+<g class="c2-pt-lbl" data-pt-idx="15" id="c2_text_35">
 <g style="fill: #ffffff" transform="translate(148.83824 129.539499) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-36"></use>
 </g>
 </g>
-<g id="c2_text_36">
+<g class="c2-pt-lbl" data-pt-idx="16" id="c2_text_36">
 <g style="fill: #ffffff" transform="translate(129.605785 161.014074) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-37"></use>
 </g>
 </g>
-<g id="c2_text_37">
+<g class="c2-pt-lbl" data-pt-idx="17" id="c2_text_37">
 <g style="fill: #ffffff" transform="translate(94.987366 175.002774) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-38"></use>
 </g>
 </g>
-<g id="c2_text_38">
+<g class="c2-pt-lbl" data-pt-idx="18" id="c2_text_38">
 <g style="fill: #ffffff" transform="translate(187.303151 206.477349) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-39"></use>
 </g>
 </g>
-<g id="c2_text_39">
+<g class="c2-pt-lbl" data-pt-idx="19" id="c2_text_39">
 <g style="fill: #ffffff" transform="translate(137.298767 227.460399) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-32"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-30"></use>
 </g>
 </g>
-<g id="c2_text_40">
+<g class="c2-pt-lbl" data-pt-idx="20" id="c2_text_40">
 <g style="fill: #e20015" transform="translate(91.140875 283.415199) scale(0.066 -0.066)">
 <use xlink:href="#c2_NotoSansCJKsc-Bold-32"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c2_NotoSansCJKsc-Bold-31"></use>
@@ -9348,7 +9419,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 </g>
 </g>
 </g>
-<g id="c6_PathCollection_1">
+<g class="c6-pt" data-pt-idx="0" id="c6_PathCollection_1">
 <defs>
 <path d="M -6.422616 6.422616  L 6.422616 6.422616  L 6.422616 -6.422616  L -6.422616 -6.422616  z " id="c6_mbf98d5f1ee" style="stroke: #ffffff; stroke-width: 1.15"></path>
 </defs>
@@ -9356,42 +9427,42 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <g transform="translate(214.91014,60.075)"><g class="sv-dot" style="--cd:1220ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_2">
+<g class="c6-pt" data-pt-idx="1" id="c6_PathCollection_2">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(188.644578,76.095)"><g class="sv-dot" style="--cd:1092ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_3">
+<g class="c6-pt" data-pt-idx="2" id="c6_PathCollection_3">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(192.41504,92.115)"><g class="sv-dot" style="--cd:836ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_4">
+<g class="c6-pt" data-pt-idx="3" id="c6_PathCollection_4">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(169.882607,116.145)"><g class="sv-dot" style="--cd:644ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_5">
+<g class="c6-pt" data-pt-idx="4" id="c6_PathCollection_5">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(171.442194,148.185)"><g class="sv-dot" style="--cd:516ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_6">
+<g class="c6-pt" data-pt-idx="5" id="c6_PathCollection_6">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(155.507762,156.195)"><g class="sv-dot" style="--cd:708ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_7">
+<g class="c6-pt" data-pt-idx="6" id="c6_PathCollection_7">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(262.947138,108.135)"><g class="sv-dot" style="--cd:772ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_8">
+<g class="c6-pt" data-pt-idx="7" id="c6_PathCollection_8">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(219.751522,124.155)"><g class="sv-dot" style="--cd:324ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_9">
+<g class="c6-pt" data-pt-idx="8" id="c6_PathCollection_9">
 <defs>
 <path d="M 0 6.422616  C 1.703298 6.422616 3.337062 5.745889 4.541476 4.541476  C 5.745889 3.337062 6.422616 1.703298 6.422616 0  C 6.422616 -1.703298 5.745889 -3.337062 4.541476 -4.541476  C 3.337062 -5.745889 1.703298 -6.422616 0 -6.422616  C -1.703298 -6.422616 -3.337062 -5.745889 -4.541476 -4.541476  C -5.745889 -3.337062 -6.422616 -1.703298 -6.422616 0  C -6.422616 1.703298 -5.745889 3.337062 -4.541476 4.541476  C -3.337062 5.745889 -1.703298 6.422616 0 6.422616  z " id="c6_mb1ae8e7dc9" style="stroke: #ffffff; stroke-width: 1.15"></path>
 </defs>
@@ -9399,17 +9470,17 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <g transform="translate(246.027974,132.165)"><g class="sv-dot" style="--cd:388ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mb1ae8e7dc9" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_10">
+<g class="c6-pt" data-pt-idx="9" id="c6_PathCollection_10">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(231.235759,140.175)"><g class="sv-dot" style="--cd:260ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_11">
+<g class="c6-pt" data-pt-idx="10" id="c6_PathCollection_11">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(309.317723,164.205)"><g class="sv-dot" style="--cd:1156ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_12">
+<g class="c6-pt" data-pt-idx="11" id="c6_PathCollection_12">
 <defs>
 <path d="M 0 6.422616  C 1.703298 6.422616 3.337062 5.745889 4.541476 4.541476  C 5.745889 3.337062 6.422616 1.703298 6.422616 0  C 6.422616 -1.703298 5.745889 -3.337062 4.541476 -4.541476  C 3.337062 -5.745889 1.703298 -6.422616 0 -6.422616  C -1.703298 -6.422616 -3.337062 -5.745889 -4.541476 -4.541476  C -5.745889 -3.337062 -6.422616 -1.703298 -6.422616 0  C -6.422616 1.703298 -5.745889 3.337062 -4.541476 4.541476  C -3.337062 5.745889 -1.703298 6.422616 0 6.422616  z " id="c6_m5002020e94" style="stroke: #ffffff; stroke-width: 1.15"></path>
 </defs>
@@ -9417,67 +9488,67 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <g transform="translate(374.742042,180.225)"><g class="sv-dot" style="--cd:1412ms"><use style="fill: #e20015; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_m5002020e94" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_13">
+<g class="c6-pt" data-pt-idx="12" id="c6_PathCollection_13">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(282.103176,188.235)"><g class="sv-dot" style="--cd:900ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_14">
+<g class="c6-pt" data-pt-idx="13" id="c6_PathCollection_14">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(216.83376,196.245)"><g class="sv-dot" style="--cd:452ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mb1ae8e7dc9" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_15">
+<g class="c6-pt" data-pt-idx="14" id="c6_PathCollection_15">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(357.420035,204.255)"><g class="sv-dot" style="--cd:1348ms"><use style="fill: #e20015; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_m5002020e94" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_16">
+<g class="c6-pt" data-pt-idx="15" id="c6_PathCollection_16">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(165.293486,204.255)"><g class="sv-dot" style="--cd:964ms"><use style="fill: #007bc0; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mbf98d5f1ee" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_17">
+<g class="c6-pt" data-pt-idx="16" id="c6_PathCollection_17">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(238.074247,212.265)"><g class="sv-dot" style="--cd:580ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mb1ae8e7dc9" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_18">
+<g class="c6-pt" data-pt-idx="17" id="c6_PathCollection_18">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(226.547741,228.285)"><g class="sv-dot" style="--cd:1028ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mb1ae8e7dc9" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_19">
+<g class="c6-pt" data-pt-idx="18" id="c6_PathCollection_19">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(63.63039,236.295)"><g class="sv-dot" style="--cd:1476ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mb1ae8e7dc9" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_PathCollection_20">
+<g class="c6-pt" data-pt-idx="19" id="c6_PathCollection_20">
 <g clip-path="url(#c6_pc37d7e69e1)">
 <g transform="translate(232.913226,252.315)"><g class="sv-dot" style="--cd:1284ms"><use style="fill: #18837e; stroke: #ffffff; stroke-width: 1.15" x="0" xlink:href="#c6_mb1ae8e7dc9" y="0"></use></g></g>
 </g>
 </g>
-<g id="c6_text_23">
+<g class="c6-pt-lbl" data-pt-idx="0" id="c6_text_23">
 <g style="fill: #ffffff" transform="translate(212.99264 62.610448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 </g>
 </g>
-<g id="c6_text_24">
+<g class="c6-pt-lbl" data-pt-idx="1" id="c6_text_24">
 <g style="fill: #ffffff" transform="translate(186.727078 78.630448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-32"></use>
 </g>
 </g>
-<g id="c6_text_25">
+<g class="c6-pt-lbl" data-pt-idx="2" id="c6_text_25">
 <g style="fill: #ffffff" transform="translate(190.49754 94.650448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-33"></use>
 </g>
 </g>
-<g id="c6_text_26">
+<g class="c6-pt-lbl" data-pt-idx="3" id="c6_text_26">
 <g style="fill: #ffffff" transform="translate(167.965107 118.680448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-34"></use>
 </g>
 </g>
-<g id="c6_text_27">
+<g class="c6-pt-lbl" data-pt-idx="4" id="c6_text_27">
 <g style="fill: #ffffff" transform="translate(169.524694 150.720448) scale(0.065 -0.065)">
 <defs>
 <path d="M 1773 -90  C 2637 -90 3424 518 3424 1574  C 3424 2605 2765 3072 1965 3072  C 1747 3072 1581 3034 1395 2944  L 1485 3949  L 3206 3949  L 3206 4742  L 672 4742  L 544 2438  L 973 2163  C 1254 2342 1408 2406 1683 2406  C 2157 2406 2483 2099 2483 1549  C 2483 992 2138 678 1645 678  C 1210 678 870 896 602 1158  L 166 557  C 525 205 1018 -90 1773 -90  z " id="c6_NotoSansCJKsc-Bold-35" transform="scale(0.015625)"></path>
@@ -9485,7 +9556,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c6_NotoSansCJKsc-Bold-35"></use>
 </g>
 </g>
-<g id="c6_text_28">
+<g class="c6-pt-lbl" data-pt-idx="5" id="c6_text_28">
 <g style="fill: #ffffff" transform="translate(153.590262 158.730448) scale(0.065 -0.065)">
 <defs>
 <path d="M 2022 -90  C 2829 -90 3507 525 3507 1498  C 3507 2509 2938 2982 2144 2982  C 1843 2982 1440 2803 1178 2483  C 1222 3661 1664 4070 2214 4070  C 2483 4070 2771 3910 2938 3725  L 3437 4288  C 3155 4582 2733 4826 2150 4826  C 1197 4826 320 4070 320 2304  C 320 640 1126 -90 2022 -90  z M 1197 1818  C 1434 2176 1722 2317 1971 2317  C 2381 2317 2650 2061 2650 1498  C 2650 922 2362 621 2003 621  C 1606 621 1286 954 1197 1818  z " id="c6_NotoSansCJKsc-Bold-36" transform="scale(0.015625)"></path>
@@ -9493,7 +9564,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c6_NotoSansCJKsc-Bold-36"></use>
 </g>
 </g>
-<g id="c6_text_29">
+<g class="c6-pt-lbl" data-pt-idx="6" id="c6_text_29">
 <g style="fill: #ffffff" transform="translate(261.029638 110.670448) scale(0.065 -0.065)">
 <defs>
 <path d="M 1190 0  L 2138 0  C 2221 1850 2368 2822 3469 4166  L 3469 4742  L 320 4742  L 320 3949  L 2451 3949  C 1549 2694 1274 1645 1190 0  z " id="c6_NotoSansCJKsc-Bold-37" transform="scale(0.015625)"></path>
@@ -9501,7 +9572,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c6_NotoSansCJKsc-Bold-37"></use>
 </g>
 </g>
-<g id="c6_text_30">
+<g class="c6-pt-lbl" data-pt-idx="7" id="c6_text_30">
 <g style="fill: #ffffff" transform="translate(217.834022 126.690448) scale(0.065 -0.065)">
 <defs>
 <path d="M 1888 -90  C 2842 -90 3482 461 3482 1178  C 3482 1824 3123 2208 2682 2445  L 2682 2477  C 2989 2701 3290 3091 3290 3558  C 3290 4314 2752 4819 1914 4819  C 1088 4819 486 4333 486 3565  C 486 3066 749 2707 1114 2445  L 1114 2413  C 672 2182 301 1786 301 1178  C 301 435 973 -90 1888 -90  z M 2182 2707  C 1690 2906 1318 3123 1318 3565  C 1318 3949 1574 4160 1894 4160  C 2291 4160 2522 3885 2522 3501  C 2522 3219 2413 2944 2182 2707  z M 1907 576  C 1466 576 1114 851 1114 1280  C 1114 1638 1293 1952 1549 2163  C 2163 1901 2605 1702 2605 1210  C 2605 800 2310 576 1907 576  z " id="c6_NotoSansCJKsc-Bold-38" transform="scale(0.015625)"></path>
@@ -9509,7 +9580,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c6_NotoSansCJKsc-Bold-38"></use>
 </g>
 </g>
-<g id="c6_text_31">
+<g class="c6-pt-lbl" data-pt-idx="8" id="c6_text_31">
 <g style="fill: #ffffff" transform="translate(244.110474 134.700448) scale(0.065 -0.065)">
 <defs>
 <path d="M 1632 -90  C 2573 -90 3450 685 3450 2477  C 3450 4122 2650 4826 1747 4826  C 934 4826 256 4218 256 3245  C 256 2240 819 1754 1613 1754  C 1933 1754 2336 1946 2586 2266  C 2541 1082 2106 678 1581 678  C 1299 678 1005 826 832 1018  L 333 448  C 614 160 1043 -90 1632 -90  z M 2573 2938  C 2342 2566 2048 2426 1792 2426  C 1382 2426 1120 2688 1120 3245  C 1120 3827 1408 4115 1760 4115  C 2163 4115 2490 3795 2573 2938  z " id="c6_NotoSansCJKsc-Bold-39" transform="scale(0.015625)"></path>
@@ -9517,7 +9588,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use xlink:href="#c6_NotoSansCJKsc-Bold-39"></use>
 </g>
 </g>
-<g id="c6_text_32">
+<g class="c6-pt-lbl" data-pt-idx="9" id="c6_text_32">
 <g style="fill: #ffffff" transform="translate(227.400759 142.710448) scale(0.065 -0.065)">
 <defs>
 <path d="M 1888 -90  C 2854 -90 3494 755 3494 2394  C 3494 4019 2854 4826 1888 4826  C 922 4826 282 4026 282 2394  C 282 755 922 -90 1888 -90  z M 1888 646  C 1478 646 1171 1056 1171 2394  C 1171 3712 1478 4102 1888 4102  C 2298 4102 2598 3712 2598 2394  C 2598 1056 2298 646 1888 646  z " id="c6_NotoSansCJKsc-Bold-30" transform="scale(0.015625)"></path>
@@ -9526,61 +9597,61 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-30"></use>
 </g>
 </g>
-<g id="c6_text_33">
+<g class="c6-pt-lbl" data-pt-idx="10" id="c6_text_33">
 <g style="fill: #ffffff" transform="translate(305.482723 166.740448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 </g>
 </g>
-<g id="c6_text_34">
+<g class="c6-pt-lbl" data-pt-idx="11" id="c6_text_34">
 <g style="fill: #ffffff" transform="translate(370.907042 182.760448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-32"></use>
 </g>
 </g>
-<g id="c6_text_35">
+<g class="c6-pt-lbl" data-pt-idx="12" id="c6_text_35">
 <g style="fill: #ffffff" transform="translate(278.268176 190.770448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-33"></use>
 </g>
 </g>
-<g id="c6_text_36">
+<g class="c6-pt-lbl" data-pt-idx="13" id="c6_text_36">
 <g style="fill: #ffffff" transform="translate(212.99876 198.780448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-34"></use>
 </g>
 </g>
-<g id="c6_text_37">
+<g class="c6-pt-lbl" data-pt-idx="14" id="c6_text_37">
 <g style="fill: #ffffff" transform="translate(353.585035 206.790448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-35"></use>
 </g>
 </g>
-<g id="c6_text_38">
+<g class="c6-pt-lbl" data-pt-idx="15" id="c6_text_38">
 <g style="fill: #ffffff" transform="translate(161.458486 206.790448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-36"></use>
 </g>
 </g>
-<g id="c6_text_39">
+<g class="c6-pt-lbl" data-pt-idx="16" id="c6_text_39">
 <g style="fill: #ffffff" transform="translate(234.239247 214.800448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-37"></use>
 </g>
 </g>
-<g id="c6_text_40">
+<g class="c6-pt-lbl" data-pt-idx="17" id="c6_text_40">
 <g style="fill: #ffffff" transform="translate(222.712741 230.820448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-38"></use>
 </g>
 </g>
-<g id="c6_text_41">
+<g class="c6-pt-lbl" data-pt-idx="18" id="c6_text_41">
 <g style="fill: #ffffff" transform="translate(59.79539 238.830448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-31"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-39"></use>
 </g>
 </g>
-<g id="c6_text_42">
+<g class="c6-pt-lbl" data-pt-idx="19" id="c6_text_42">
 <g style="fill: #ffffff" transform="translate(229.078226 254.850448) scale(0.065 -0.065)">
 <use xlink:href="#c6_NotoSansCJKsc-Bold-32"></use>
 <use transform="translate(58.999985 0)" xlink:href="#c6_NotoSansCJKsc-Bold-30"></use>
@@ -12715,18 +12786,38 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
     }
     syncScale();
 
+    function setGroupSpotlight(groupId, activeBtn) {
+      Array.prototype.slice.call(menuGroups.children).forEach(function (x) { x.classList.remove('is-active'); });
+      if (activeBtn) activeBtn.classList.add('is-active');
+      menuPages.classList.add('has-focus');
+      Array.prototype.slice.call(menuPages.children).forEach(function (lk) {
+        lk.classList.toggle('is-match', lk.getAttribute('data-group') === groupId);
+      });
+    }
+    function clearGroupSpotlight() {
+      Array.prototype.slice.call(menuGroups.children).forEach(function (x) { x.classList.remove('is-active'); });
+      menuPages.classList.remove('has-focus');
+      Array.prototype.slice.call(menuPages.children).forEach(function (lk) {
+        lk.classList.remove('is-match');
+        lk.style.removeProperty('opacity');
+      });
+    }
+    if (menuGroups) {
+      menuGroups.addEventListener('mouseleave', clearGroupSpotlight);
+    }
+
     GROUPS.forEach(function (g) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'mg-btn';
       b.style.setProperty('--gc', g.color);
       b.textContent = g.label;
-      b.addEventListener('mouseenter', function () {
-        Array.prototype.slice.call(menuGroups.children).forEach(function (x) { x.classList.remove('is-active'); });
-        b.classList.add('is-active');
-        Array.prototype.slice.call(menuPages.children).forEach(function (lk) {
-          lk.style.opacity = lk.getAttribute('data-group') === g.id ? '1' : '0.68';
-        });
+      b.addEventListener('mouseenter', function () { setGroupSpotlight(g.id, b); });
+      b.addEventListener('focus', function () { setGroupSpotlight(g.id, b); });
+      b.addEventListener('blur', function () {
+        setTimeout(function () {
+          if (menuGroups && !menuGroups.contains(document.activeElement)) clearGroupSpotlight();
+        }, 0);
       });
       b.addEventListener('click', function () {
         closeMenu();
@@ -12762,6 +12853,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
     var lastFocus = null;
     function openMenu() {
       lastFocus = document.activeElement;
+      clearGroupSpotlight();
       menuOverlay.classList.add('is-open');
       menuOverlay.setAttribute('aria-hidden', 'false');
       stickyMenuBtn.setAttribute('aria-expanded', 'true');
@@ -12770,6 +12862,7 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
       setTimeout(function () { if (menuClose) menuClose.focus(); }, 20);
     }
     function closeMenu() {
+      clearGroupSpotlight();
       menuOverlay.classList.remove('is-open');
       menuOverlay.setAttribute('aria-hidden', 'true');
       stickyMenuBtn.setAttribute('aria-expanded', 'false');
@@ -13284,6 +13377,90 @@ html.motion-ready #cover:not(.is-revealed) .ed-kpi-item .kl {
         });
       });
     }
+
+
+    // Interactive legend <-> scatter spotlight for Chapter 4 (G 04) & Chapter 8 (G 07)
+    (function setupChartSpotlights() {
+      var configs = [
+        { chartId: 'chart2_mckinsey_matrix_v2', legId: 'c2_axes_2', rowCls: '.c2-leg-row', ptCls: '.c2-pt', lblCls: '.c2-pt-lbl' },
+        { chartId: 'chart6_value_matrix_v2', legId: 'c6_axes_2', rowCls: '.c6-leg-row', ptCls: '.c6-pt', lblCls: '.c6-pt-lbl' }
+      ];
+      configs.forEach(function (cfg) {
+        var svg = document.getElementById(cfg.chartId);
+        var leg = document.getElementById(cfg.legId);
+        if (!svg || !leg) return;
+        var rows = Array.prototype.slice.call(leg.querySelectorAll(cfg.rowCls));
+        var pts = Array.prototype.slice.call(svg.querySelectorAll(cfg.ptCls));
+        var lbls = Array.prototype.slice.call(svg.querySelectorAll(cfg.lblCls));
+        if (!rows.length || !pts.length) return;
+        var restoreTimer = null;
+
+        // Add invisible full-width hit rects so hovering any row feels effortless
+        function ensureHitRects() {
+          rows.forEach(function (rg) {
+            if (rg.querySelector('.leg-hit')) return;
+            try {
+              var bb = rg.getBBox();
+              if (!bb || bb.width <= 0 || bb.height <= 0) return;
+              var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+              r.setAttribute('class', 'leg-hit');
+              r.setAttribute('x', (bb.x - 4).toFixed(2));
+              r.setAttribute('y', (bb.y - 1.5).toFixed(2));
+              r.setAttribute('width', (bb.width + 8).toFixed(2));
+              r.setAttribute('height', (bb.height + 3).toFixed(2));
+              r.setAttribute('fill', 'transparent');
+              r.setAttribute('pointer-events', 'all');
+              rg.insertBefore(r, rg.firstChild);
+            } catch (_) { /* ignore hidden SVG bbox */ }
+          });
+        }
+        ensureHitRects();
+        window.addEventListener('load', ensureHitRects, { once: true });
+
+        function focusIndex(idx) {
+          if (restoreTimer) { clearTimeout(restoreTimer); restoreTimer = null; }
+          svg.classList.remove('is-pt-restoring');
+          svg.classList.add('has-pt-focus');
+          rows.forEach(function (rg) {
+            rg.classList.toggle('is-pt-match', rg.getAttribute('data-lr-idx') === String(idx));
+          });
+          pts.forEach(function (pt) {
+            pt.classList.toggle('is-pt-match', pt.getAttribute('data-pt-idx') === String(idx));
+          });
+          lbls.forEach(function (lb) {
+            lb.classList.toggle('is-pt-match', lb.getAttribute('data-pt-idx') === String(idx));
+          });
+        }
+
+        function restoreAll() {
+          if (!svg.classList.contains('has-pt-focus')) return;
+          svg.classList.remove('has-pt-focus');
+          rows.forEach(function (rg) { rg.classList.remove('is-pt-match'); });
+          pts.forEach(function (pt) { pt.classList.remove('is-pt-match'); });
+          lbls.forEach(function (lb) { lb.classList.remove('is-pt-match'); });
+          if (!prefersReduced) {
+            svg.classList.add('is-pt-restoring');
+            pts.forEach(function (pt, i) { pt.style.setProperty('--pop-d', (i * 18) + 'ms'); });
+            lbls.forEach(function (lb, i) { lb.style.setProperty('--pop-d', (i * 18) + 'ms'); });
+            if (restoreTimer) clearTimeout(restoreTimer);
+            restoreTimer = setTimeout(function () {
+              svg.classList.remove('is-pt-restoring');
+              restoreTimer = null;
+            }, 900);
+          }
+        }
+
+        rows.forEach(function (rg) {
+          var idx = rg.getAttribute('data-lr-idx');
+          rg.addEventListener('mouseenter', function () { ensureHitRects(); focusIndex(idx); });
+          rg.addEventListener('click', function () {
+            if (rg.classList.contains('is-pt-match') && svg.classList.contains('has-pt-focus')) restoreAll();
+            else focusIndex(idx);
+          });
+        });
+        leg.addEventListener('mouseleave', restoreAll);
+      });
+    })();
 
     // Smooth scaled-coordinate jump for all 127 internal/content links!
     document.addEventListener('click', function (e) {
